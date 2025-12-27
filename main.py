@@ -8,8 +8,6 @@ from core.passwordmanager import PasswordManager
 
 from core.utils.paths import data_path
 
-#from kivy.clock import Clock
-
 
 TEMP_PASSWORD = "mypswd"
 
