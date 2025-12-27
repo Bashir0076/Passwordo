@@ -1,0 +1,30 @@
+#:kivy 2.3.1
+
+<LoginScreen>:
+    name: "password"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(24)
+        spacing: dp(20)
+        adaptive_height: True
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+        MDLabel:
+            text: "Enter password to continue"
+            halign: "center"
+            font_style: "H6"
+
+        MDTextField:
+            id: password_input
+            hint_text: "Password"
+            password: True
+            multiline: False
+            helper_text: "Required"
+            helper_text_mode: "on_error"
+
+        MDRaisedButton:
+            text: "Continue"
+            pos_hint: {"center_x": 0.5}
+            on_release: root.check_password()
+

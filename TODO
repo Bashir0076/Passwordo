@@ -1,0 +1,49 @@
+TODO:
+        - Login screen. ----------------------------------------------------------------- OK
+        - Set password screen. 
+        - Switch To a DataBase Instead Of a JSON File. ---------------------------------- OK
+        - Master Password. -------------------------------------------------------------- OK
+        - Store salt and Verification-Key. ---------------------------------------------- OK
+        - Key validation. --------------------------------------------------------------- OK
+        - Refactor The UI Code.
+        - Make The Ability To Change The Service Name and Username.
+        - Make the Ability To Change Your Master Password.
+        
+
+TODO as well:
+        - customize the add-password menu.
+        - customize the more menu.
+        - customize the copying toast.
+        - customize the font.
+        - make the password widget a bit rectangular looking with borders.
+        - Make some settings:
+                - bright/dark.
+                - about-us section.
+
+
+
+TO FIX:
+        - two passwords with same name error.-------------------------------------------- OK
+
+
+
+END-USER FEATURES:
+        core features: (else it would be broken)
+                - Remove Password Description.------------------------------------------- OK
+                - Add Password Username ------------------------------------------------- OK
+                - Make the text easily copyable. ---------------------------------------- OK
+                - Add an Edit button. --------------------------------------------------- OK
+                - Proper Master Password Handling.
+                - Proper way to store enc-key. ------------------------------------------ OK
+        
+        Recommended Features:
+                - Password strength checking.
+                - Auto-Completion.
+                - Add to Keyboard (like dictbox).
+                - Password Breach checking.
+                - Two way auth.
+                - Cloud sync.
+                - Store Passwords in a database instead of an encrypted json file.
+                - Store each encrypted Password independently instead of a single file.
+                - 'Generate-password' button when creating password.
+                - Add Undo/Redo.

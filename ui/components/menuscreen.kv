@@ -1,0 +1,23 @@
+#:kivy 2.3.1
+
+
+
+<MenuScreen>:
+    BoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: "Password Manager"
+            left_action_items: [["plus", lambda x: root.open_add_popup()]]
+            right_action_items: [["cog", lambda x: root.open_settings()]]
+            elevation: 10
+
+        MDScrollView:
+            MDGridLayout:
+                id: passwords_container
+                cols: 1
+                adaptive_height: True
+                padding: dp(10)
+                spacing: dp(5)
+
+
