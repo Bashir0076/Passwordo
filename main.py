@@ -7,21 +7,12 @@ from ui.components.loginscreen import LoginScreen
 import sys
 from core.passwordmanager import PasswordManager
 
+from core.utils.paths import data_path
+
 #from kivy.clock import Clock
 
 
-
-
-
-
-DBPATH = sys.path[0] + "/data/passwords.db"
-
 TEMP_PASSWORD = "mypswd"
-
-
-
-
-
 
 
 
@@ -39,13 +30,13 @@ class PasswordApp(MDApp):
 
 def main():
         app = PasswordApp()
-        
         def on_successful_password(password):
-                pm = PasswordManager(DBPATH, password)
+                pm = PasswordManager(data_path("passwords.db"), password)
                 menu_screen = MenuScreen(pm, name="menu")
                 pm.on_add_password.connect_to(menu_screen.add_password_widget)
                 app.sm.add_widget(menu_screen)
                 app.sm.current = "menu"
+
 
         login_screen = LoginScreen(name="login")
         login_screen.on_success.connect_to(on_successful_password)
@@ -55,11 +46,6 @@ def main():
         
         
         app.run()
-
-
-#        pm = PasswordManager(DBPATH, TEMP_PASSWORD)
-#        pm.on_add_password.connect_to(uim.pm_app.menu_screen.add_password_widget)
-
 
 
 

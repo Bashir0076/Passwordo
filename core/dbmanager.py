@@ -20,11 +20,6 @@ import datetime
 
 
 
-
-
-
-
-
 class DBManager:
         """Stores passwords in a db 
         \n *does NOT encrypt anything*."""

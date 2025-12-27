@@ -7,10 +7,9 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.exceptions import InvalidKey
 
+from core.utils.paths import data_path
 
-HASH_PATH = sys.path[0] + "/data/hash.bin"
-SALT_PATH = sys.path[0] + "/data/salt.bin"
-VERIFICATION_KEY_PATH = sys.path[0] + "/data/verification-key.bin"
+
 
 
 
@@ -19,6 +18,10 @@ class CryptoManager:
         """Manages Encryption/Decryption using a givin key.\n
         if `password` is not correct, it raises an Assertion Error."""
         def __init__(self, password: str):
+                self._SALT_PATH = data_path("salt.bin")
+                print(self._SALT_PATH)
+                self._VERIFICATION_KEY_PATH = data_path("verification-key.bin")
+
                 self._salt = self._get_salt(create_if_not_exist=True)
 
 
@@ -28,11 +31,11 @@ class CryptoManager:
 
 
         def _get_salt(self, create_if_not_exist: bool = False):
-                if create_if_not_exist and not os.path.isfile(SALT_PATH):
-                        salt_file = open(SALT_PATH, "x")
+                if create_if_not_exist and not os.path.isfile(self._SALT_PATH):
+                        salt_file = open(self._SALT_PATH, "xb")
                         salt_file.write(os.urandom(32))
                         salt_file.close()
-                with open(SALT_PATH, "rb") as salt_file:
+                with open(self._SALT_PATH, "rb") as salt_file:
                         return salt_file.read()
 
 
@@ -47,14 +50,14 @@ class CryptoManager:
 
         def verify_password(self, password: str):
                 #set a new password if the verification key doesn't exist
-                if not os.path.isfile(VERIFICATION_KEY_PATH):
+                if not os.path.isfile(self._VERIFICATION_KEY_PATH):
                         print("Verification key doesn't exist, setting a new one...")
                         new_password = input("Set a new master-password: ")
-                        with open(VERIFICATION_KEY_PATH, "wb") as empty_ver_key_file:
+                        with open(self._VERIFICATION_KEY_PATH, "wb") as empty_ver_key_file:
                                 empty_ver_key_file.write(self._get_derived_verification_key(new_password))
                 
                 #get stored verification key
-                with open(VERIFICATION_KEY_PATH, "rb") as ver_key_file:
+                with open(self._VERIFICATION_KEY_PATH, "rb") as ver_key_file:
                         stored_ver_key = ver_key_file.read()
                 
                 #verify the expected verification key and the one we get from `password`
@@ -70,7 +73,7 @@ class CryptoManager:
                 """DEPRECATED: this will BREAK any previus encrypted files"""
                 assert self.verify_password(old_password), "Old password is incorrect!"
 
-                with open(VERIFICATION_KEY_PATH, "wb") as ver_key_file:
+                with open(self._VERIFICATION_KEY_PATH, "wb") as ver_key_file:
                         ver_key_file.write( self._get_derived_verification_key(new_password) )
 
 
