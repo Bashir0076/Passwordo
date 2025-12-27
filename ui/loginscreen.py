@@ -1,25 +1,22 @@
 from kivy.lang import Builder
-from kivy.metrics import dp
-from kivy.uix.screenmanager import Screen, ScreenManager
-from kivymd.app import MDApp
+from kivy.uix.screenmanager import Screen
 from kivymd.uix.dialog import MDDialog
 from kivymd.uix.button import MDFlatButton
 
 from core.cryptomanager import CryptoManager
 from core.signal import Signal
+from core.utils.paths import app_path
 
-Builder.load_file("ui/components/loginscreen.kv")
+Builder.load_file( app_path("ui/loginscreen.kv") )
 
 
 class LoginScreen(Screen):
-#    CORRECT_PASSWORD = "1234"  # Replace with real verification logic
-
         dialog = None
 
         def __init__(self, **kw):
                 super().__init__(**kw)
                 self.crypto_manager = None
-                self.on_success = Signal()# args are: (Self, Password)
+                self.on_success = Signal()# args are: (Password:str)
 
 
         def check_password(self):

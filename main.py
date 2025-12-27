@@ -1,10 +1,9 @@
 from kivymd.app import MDApp
 from kivy.uix.screenmanager import ScreenManager
-from ui.components.menuscreen import MenuScreen
-from ui.components.loginscreen import LoginScreen
+from ui.menuscreen import MenuScreen
+from ui.loginscreen import LoginScreen
 
 
-import sys
 from core.passwordmanager import PasswordManager
 
 from core.utils.paths import data_path

@@ -6,8 +6,9 @@ from kivy.app import App
 def app_path(path:str):
         """returns the `path` relative to the app's read-only (on Android) path\n
         Only use with read-only files"""
-        return os.path.join(os.path.dirname(__file__), path)
-        return os.path.join(App.get_running_app().user_data_dir, path)
+        main_path = os.path.dirname( os.path.dirname( os.path.dirname( __file__ ) ) )
+        return os.path.join( main_path , path)
+
 
 
 

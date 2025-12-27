@@ -7,9 +7,9 @@ from kivymd.uix.textfield import MDTextField
 from kivy.lang.builder import Builder
 
 from ui.components.passwordwidget import PasswordWidget
+from core.utils.paths import app_path
 
-
-Builder.load_file("ui/components/menuscreen.kv")
+Builder.load_file( app_path("ui/menuscreen.kv") )
 
 
 class MenuScreen(MDScreen):

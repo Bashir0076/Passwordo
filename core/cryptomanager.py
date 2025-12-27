@@ -18,16 +18,15 @@ class CryptoManager:
         """Manages Encryption/Decryption using a givin key.\n
         if `password` is not correct, it raises an Assertion Error."""
         def __init__(self, password: str):
+
                 self._SALT_PATH = data_path("salt.bin")
-                print(self._SALT_PATH)
                 self._VERIFICATION_KEY_PATH = data_path("verification-key.bin")
 
                 self._salt = self._get_salt(create_if_not_exist=True)
 
-
                 assert self.verify_password(password), f"Password '{password}' is not correct!"
 
-                self.frnt = Fernet( base64.urlsafe_b64encode(self._get_derived_encryption_key(password)) )
+                self._frnt = Fernet( base64.urlsafe_b64encode(self._get_derived_encryption_key(password)) )
 
 
         def _get_salt(self, create_if_not_exist: bool = False):
@@ -79,8 +78,8 @@ class CryptoManager:
 
         def encrypt(self, text: str) -> bytes:
                 """encrypts a given text (string) and returns the encrypted bytes."""
-                return self.frnt.encrypt(text.encode())
+                return self._frnt.encrypt(text.encode())
 
         def decrypt(self, token: bytes) -> str:
                 """takes a token (encrypted bytes of a string) and returns the original string using a key."""
-                return self.frnt.decrypt(token).decode()
+                return self._frnt.decrypt(token).decode()

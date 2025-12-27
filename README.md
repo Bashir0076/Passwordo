@@ -4,7 +4,7 @@ A Password Manager App That Keeps Your Passwords Safe And Easy To Access.
 
 
 ## IMPORTANT NOTE
-Default Master-Password is 'mypswd'.
+Default Master-Password is '1234'.
 
 ## Features
 - Now, You only need to remember 1 single password (Master-Password) instead of many.
