@@ -3,9 +3,6 @@
 A Password Manager App That Keeps Your Passwords Safe And Easy To Access.
 
 
-## IMPORTANT NOTE
-Default Master-Password is '1234'.
-
 ## Features
 - Now, You only need to remember 1 single password (Master-Password) instead of many.
 - Trust-Worthy Master-Password verification. 
@@ -19,6 +16,11 @@ Work in progress. (NOT READY FOR REAL USAGE)
 
 ## Tech
 Python, Kivy/Kivymd, cryptography, SQLite.
+
+
+
+## IMPORTANT NOTE
+Default Master-Password is '1234'.
 
 
 ## Coming Soon 
